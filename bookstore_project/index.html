@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haven Bookstore</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fffff6;
+      margin: 0;
+      color: #222;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .hero {
+      text-align: center;
+      background-color: #fbfdb6;
+      padding: 60px 20px;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    .hero p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: #ffd700;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .book-icon {
+      font-size: 2rem;
+      color: #a278ff;
+    }
+
+    .price {
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+    .explore {
+      background-color: #ff57c1;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* Book Details */
+    .details, .payment, .success {
+      display: none;
+      padding: 50px 20px;
+      background: #fffdf3;
+      text-align: center;
+    }
+
+    .details:target,
+    .payment:target,
+    .success:target {
+      display: block;
+    }
+
+    .details h2, .payment h2, .success h2 {
+      color: #222;
+      margin-bottom: 15px;
+    }
+
+    .wishlist, .addcart, .pay {
+      background-color: #ff57c1;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .pay {
+      background: #ffd700;
+      color: #000;
+    }
+
+    .success {
+      color: green;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* New Sections */
+    #bestsellers {
+      background-color: #fff8f8;
+    }
+
+    #contact {
+      background-color: #f2f9ff;
+    }
+
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .contact input, .contact textarea {
+      width: 80%;
+      max-width: 400px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .contact button {
+      background: #ff57c1;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #fff;
+      color: #777;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">📚 Haven Bookstore</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#arrivals">New Arrivals</a>
+      <a href="#bestsellers">Bestsellers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h1>You’re Only One Book Away From a Good Mood</h1>
+    <p>Discover handpicked titles to lift your spirits — design, career, mindfulness and more.</p>
+    <button class="btn">Discover Now</button>
+  </section>
+
+  <section id="arrivals" class="section">
+    <h2>🌞 New Arrivals</h2>
+    <div class="card-container">
+      <div class="card">
+        <div class="book-icon">📖</div>
+        <h3>HTML & CSS Design</h3>
+        <p>Build beautiful and responsive web pages.</p>
+        <p class="price">₹399</p>
+        <a href="#htmlcss" class="explore">Explore</a>
+      </div>
+
+      <div class="card">
+        <div class="book-icon">📖</div>
+        <h3>JavaScript Essentials</h3>
+        <p>Learn the core language of the web.</p>
+        <p class="price">₹499</p>
+        <a href="#javascript" class="explore">Explore</a>
+      </div>
+
+      <div class="card">
+        <div class="book-icon">📖</div>
+        <h3>AWS for Beginners</h3>
+        <p>Understand cloud computing step-by-step.</p>
+        <p class="price">₹599</p>
+        <a href="#aws" class="explore">Explore</a>
+      </div>
+
+      <div class="card">
+        <div class="book-icon">📖</div>
+        <h3>UI/UX Design</h3>
+        <p>Master the art of creating user-friendly designs.</p>
+        <p class="price">₹449</p>
+        <a href="#uiux" class="explore">Explore</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔥 Bestsellers Section -->
+  <section id="bestsellers" class="section">
+    <h2>🔥 Bestsellers</h2>
+    <div class="card-container">
+      <div class="card">
+        <div class="book-icon">📖</div>
+        <h3>Design Thinking</h3>
+        <p>Innovate and create user-focused products.</p>
+        <p class="price">₹699</p>
+        <a href="#payment" class="explore">Buy Now</a>
+      </div>
+
+      <div class="card">
+        <div class="book-icon">📖</div>
+        <h3>Mindset by Carol Dweck</h3>
+        <p>Discover how mindset shapes success.</p>
+        <p class="price">₹549</p>
+        <a href="#payment" class="explore">Buy Now</a>
+      </div>
+
+      <div class="card">
+        <div class="book-icon">📖</div>
+        <h3>Atomic Habits</h3>
+        <p>Small habits. Big results.</p>
+        <p class="price">₹499</p>
+        <a href="#payment" class="explore">Buy Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Details -->
+  <section id="htmlcss" class="details">
+    <h2>HTML & CSS Design</h2>
+    <p>Learn to create beautiful and responsive web pages with HTML & CSS. Perfect for beginners in web design.</p>
+    <p class="price">Price: ₹399</p>
+    <a href="#wishlist" class="wishlist">Add to Wishlist</a>
+    <a href="#payment" class="addcart">Add to Cart</a>
+  </section>
+
+  <section id="payment" class="payment">
+    <h2>Payment Page</h2>
+    <p>Amount to be paid: ₹399</p>
+    <a href="#success" class="pay">Proceed to Pay</a> 
+  </section>
+
+  <section id="success" class="success">
+    <h2>✅ Payment Successful!</h2>
+    <p>Thank you for your purchase. Happy Reading! 📚</p>
+    <a href="#home" class="wishlist">Back to Home</a>
+  </section>
+
+  <!-- 📩 Contact Section -->
+  <section id="contact" class="section contact">
+    <h2>📩 Contact Us</h2>
+    <p>We’d love to hear from you! Share your feedback or questions below.</p>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Haven Bookstore | Designed by Madhu
+  </footer>
+</body>
+</html>
